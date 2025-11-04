@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fsociety - Segurança WiFi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <header class="glitch-container">
+        <div class="header-content">
+            <h1 class="glitch" data-text="fsociety">fsociety</h1>
+            <p class="subtitle">Olá, amigo. Bem-vindo ao programa de educação em segurança WiFi da fsociety.</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="card terminal-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-broadcast-tower"></i>
+                </div>
+                <h2><span class="prompt">root@fsociety:~$</span> Simulação de Ataque WiFi</h2>
+            </div>
+            
+            <p>Visualize como um ataque real funciona na prática. Selecione um cenário para ver o ataque em ação.</p>
+            
+            <div class="simulation-controls">
+                <div class="network-selector">
+                    <h3>Selecione uma Rede para Atacar:</h3>
+                    <div class="network-options">
+                        <div class="network-option" data-network="Casa_Segura">
+                            <i class="fas fa-wifi"></i>
+                            <span>Casa_Segura</span>
+                            <small>WPA2 - Senha Forte</small>
+                        </div>
+                        <div class="network-option" data-network="Escritorio_Corp">
+                            <i class="fas fa-wifi"></i>
+                            <span>Escritorio_Corp</span>
+                            <small>WPA2 - Senha Média</small>
+                        </div>
+                        <div class="network-option" data-network="Cafe_Publico">
+                            <i class="fas fa-wifi"></i>
+                            <span>Cafe_Publico</span>
+                            <small>WEP - Vulnerável</small>
+                        </div>
+                        <div class="network-option" data-network="Vizinha_123">
+                            <i class="fas fa-wifi"></i>
+                            <span>Vizinha_123</span>
+                            <small>WPA - Senha Fraca</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-hack" id="start-simulation">
+                    <i class="fas fa-play"></i> Iniciar Simulação
+                </button>
+            </div>
+            
+            <div class="attack-visualization">
+                <div class="network-topology">
+                    <div class="device attacker">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Atacante</span>
+                    </div>
+                    <div class="connection-line" id="attack-line"></div>
+                    <div class="device router">
+                        <i class="fas fa-router"></i>
+                        <span id="router-name">Roteador</span>
+                    </div>
+                    <div class="connection-line" id="client-line"></div>
+                    <div class="device client">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Dispositivo</span>
+                    </div>
+                </div>
+                
+                <div class="attack-log" id="attack-log">
+                    <div class="log-entry">Aguardando início da simulação...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card terminal-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2><span class="prompt">root@fsociety:~$</span> Criptografia</h2>
+            </div>
+            
+            <p>A criptografia é nossa única verdadeira privacidade neste panóptico digital.</p>
+            
+            <h3>Como a Criptografia WiFi Funciona</h3>
+            
+            <p>O handshake de quatro vias estabelece uma conexão segura:</p>
+            
+            <div class="code-block">
+                <span class="comment"># Processo de Handshake WPA2</span><br>
+                1. Cliente → AP: Pedido de Autenticação<br>
+                2. AP → Cliente: ANonce (número aleatório)<br>
+                3. Cliente → AP: SNonce + MIC<br>
+                4. AP → Cliente: GTK + MIC<br>
+                <span class="success-text">[√] Conexão Estabelecida</span>
+            </div>
+            
+            <h3>Algoritmos Comuns</h3>
+            
+            <ul>
+                <li><strong>AES:</strong> Criptografia de nível militar, confiável pela fsociety</li>
+                <li><strong>TKIP:</strong> Correção temporária, agora comprometida</li>
+                <li><strong>RC4:</strong> Antigo e quebrado - evite a todo custo</li>
+            </ul>
+        </div>
+        
+        <div class="card terminal-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-hammer"></i>
+                </div>
+                <h2><span class="prompt">root@fsociety:~$</span> Ataques de Força Bruta</h2>
+            </div>
+            
+            <p>Eles esperam que sigamos as regras. Esse é o primeiro erro deles.</p>
+            
+            <h3>Como a Força Bruta Funciona</h3>
+            
+            <p>Capture o handshake, então tente sistematicamente todas as combinações possíveis.</p>
+            
+            <div class="simulator">
+                <h3>Simulador de Força Bruta</h3>
+                <p>Demonstração educacional apenas.</p>
+                
+                <div class="simulator-controls">
+                    <input type="text" id="password-input" placeholder="Digite a senha para testar" class="terminal-input">
+                    <button class="btn btn-hack" id="start-attack">
+                        <i class="fas fa-bolt"></i> Iniciar Ataque
+                    </button>
+                    <button class="btn btn-reset" id="reset-attack">
+                        <i class="fas fa-redo"></i> Reiniciar
+                    </button>
+                </div>
+                
+                <div class="simulator-output" id="attack-output">
+                    <span class="comment">// Aguardando início do ataque...</span>
+                </div>
+            </div>
+            
+            <h3>Medidas de Proteção</h3>
+            
+            <ul>
+                <li>Use senhas complexas (12+ caracteres)</li>
+                <li>Misture tipos de caracteres: Aa1!Bb2@</li>
+                <li>Evite palavras de dicionário e informações pessoais</li>
+                <li>Ative WPA3 onde disponível</li>
+            </ul>
+        </div>
+        
+        <div class="card terminal-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-virus"></i>
+                </div>
+                <h2><span class="prompt">root@fsociety:~$</span> Ataque Ransomware</h2>
+            </div>
+            
+            <p>Quando o malware sequestra seus dados e exige resgate.</p>
+            
+            <h3>Como o Ransomware Funciona</h3>
+            
+            <div class="ransomware-simulation">
+                <div class="encryption-process">
+                    <div class="step" id="step1">
+                        <div class="step-icon">1</div>
+                        <div class="step-content">
+                            <h4>Infecção Inicial</h4>
+                            <p>O malware é instalado através de phishing ou vulnerabilidades</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step" id="step2">
+                        <div class="step-icon">2</div>
+                        <div class="step-content">
+                            <h4>Propagação</h4>
+                            <p>O ransomware se espalha pela rede local</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step" id="step3">
+                        <div class="step-icon">3</div>
+                        <div class="step-content">
+                            <h4>Criptografia</h4>
+                            <p>Arquivos são criptografados usando chave assimétrica</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step" id="step4">
+                        <div class="step-icon">4</div>
+                        <div class="step-content">
+                            <h4>Resgate</h4>
+                            <p>É exibida a mensagem exigindo pagamento</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-danger" id="simulate-ransomware">
+                    <i class="fas fa-skull-crossbones"></i> Simular Ataque Ransomware
+                </button>
+                
+                <div class="file-system" id="file-system">
+                    <div class="file" data-file="documento.docx">📄 documento.docx</div>
+                    <div class="file" data-file="planilha.xlsx">📊 planilha.xlsx</div>
+                    <div class="file" data-file="foto.jpg">🖼️ foto.jpg</div>
+                    <div class="file" data-file="banco_dados.db">🗃️ banco_dados.db</div>
+                    <div class="file" data-file="backup.zip">📦 backup.zip</div>
+                </div>
+            </div>
+            
+            <h3>Como se Proteger</h3>
+            
+            <ul>
+                <li>Mantenha backups regulares offline</li>
+                <li>Use antivírus atualizado</li>
+                <li>Eduque usuários sobre phishing</li>
+                <li>Atualize sistemas regularmente</li>
+                <li>Use princípio do menor privilégio</li>
+            </ul>
+        </div>
+        
+        <div class="card terminal-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h2><span class="prompt">root@fsociety:~$</span> Protocolo IP</h2>
+            </div>
+            
+            <p>Cada dispositivo tem uma impressão digital digital. Saiba como esconder a sua.</p>
+            
+            <h3>Endereços IP</h3>
+            
+            <ul>
+                <li><strong>IPv4:</strong> 192.168.1.1 - O mundo antigo</li>
+                <li><strong>IPv6:</strong> 2001:0db8:85a3::8a2e:0370:7334 - O futuro</li>
+            </ul>
+            
+            <h3>Como o IP Funciona</h3>
+            
+            <p>Pacotes de dados contêm:</p>
+            
+            <ol>
+                <li>IP de origem</li>
+                <li>IP de destino</li>
+                <li>Dados de carga útil</li>
+                <li>Informações de controle</li>
+            </ol>
+            
+            <div class="info-box">
+                <p><strong>Nota:</strong> Seu roteador atribui IPs locais usando DHCP.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>fsociety - Nós somos as notícias agora</p>
+            <p>Fins educacionais apenas. Acesso não autorizado é ilegal.</p>
+            <p class="blink">Junte-se a nós. Destrua o sistema.</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
